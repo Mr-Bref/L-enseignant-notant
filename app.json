@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "L'enseignant notant",
+    "slug": "enseignant-notant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.enseignantnotant.app" },
+    "android": { "package": "com.enseignantnotant.app" },
+    "plugins": ["expo-sqlite"]
+  }
+}

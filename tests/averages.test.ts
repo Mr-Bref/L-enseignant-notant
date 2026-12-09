@@ -1,0 +1,10 @@
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { average } from '../src/services/averages';
+import type { Exam, Grade } from '../src/models';
+const exams: Exam[] = [{id:1,class_id:1,titre:'A',date:'2026-01-01',note_max:10,coefficient:2},{id:2,class_id:1,titre:'B',date:'2026-01-02',note_max:20,coefficient:1},{id:3,class_id:1,titre:'C',date:'2026-01-03',note_max:5,coefficient:4}];
+const grade = (exam_id:number,note:number|null,student_id=1):Grade => ({id:exam_id,exam_id,student_id,note,commentaire:null});
+test('normalise sur 20 et pondère les examens notés',()=> assert.equal(average(exams,[grade(1,8),grade(2,10),grade(3,null)],1),14));
+test('ignore les notes des autres élèves',()=> assert.equal(average(exams,[grade(1,8,2)],1),null));
+test('zéro est une note et non une absence',()=> assert.equal(average(exams,[grade(1,0),grade(2,18)],1),6));
+test('retourne null sans note',()=> assert.equal(average(exams,[],1),null));
